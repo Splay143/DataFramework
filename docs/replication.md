@@ -41,4 +41,4 @@ This returns the framework's current section snapshot. If your game has unsaved 
 
 ## Validate changes
 
-The service checks route format, load state, rate limits and payload shape. Your handler still owns field validation, permissions, ownership, gameplay state and the cost of the operation. Never accept a player identity or a new balance as authority from the client. See [security](security.md).
+The service checks route format, load state, rate limits and payload shape. Your handler still owns field validation, permissions, ownership, gameplay state and the cost of the operation. Never accept a player identity or a new balance as authority from the client. See [security](security/index.md).
