@@ -1,0 +1,53 @@
+--!strict
+--@Splay
+--[[
+	Harness
+	Minimal test helper used for tests modules in this folder.
+
+		local t = Harness.new("TestName")
+		t.Check("something is true", 1 + 1 == 2)
+		t.Equal("tables match", { A = 1 }, { A = 1 })
+		return t.Summary()   -- prints the totals, true when nothing failed
+]]
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TableUtil = require(ReplicatedStorage.DataFrameworkShared.Shared.TableUtil)
+
+export type Suite = {
+	Check: (name: string, condition: boolean, extraResult: any?) -> (),
+	Equal: (name: string, actual: any, expected: any) -> (),
+	Summary: () -> boolean,
+}
+
+local Harness = {}
+
+function Harness.new(suiteName: string): Suite
+	local passed = 0
+	local failed = 0
+
+	local function check(name: string, condition: boolean, _extraResult: any?)
+		if condition then
+			passed += 1
+		else
+			failed += 1
+			print(string.format("[FAIL] %s: %s", suiteName, name))
+		end
+	end
+
+	local function equal(name: string, actual: any, expected: any)
+		check(name, TableUtil.DeepEqual(actual, expected))
+	end
+
+	local function summary(): boolean
+		print(string.format("[%s] %d passed, %d failed", suiteName, passed, failed))
+		return failed == 0
+	end
+
+	return {
+		Check = check,
+		Equal = equal,
+		Summary = summary,
+	}
+end
+
+return Harness

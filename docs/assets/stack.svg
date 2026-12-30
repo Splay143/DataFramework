@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+<defs>
+  <linearGradient id="top" x1="0" x2="1" y2="1">
+    <stop stop-color="#dfd9ff"/><stop offset=".42" stop-color="#ab94ff"/><stop offset="1" stop-color="#5941fb"/>
+  </linearGradient>
+  <linearGradient id="front">
+    <stop stop-color="#6547ee"/><stop offset=".45" stop-color="#ad99ff"/><stop offset=".54" stop-color="#715af6"/><stop offset="1" stop-color="#3920af"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="1" x2="1" y2="0">
+    <stop stop-color="#43dec1"/><stop offset="1" stop-color="#9c91ff"/>
+  </linearGradient>
+  <pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse">
+    <path d="m0 0 48 24m0-24L0 24" stroke="#948aff" stroke-width=".7" opacity=".45"/>
+    <circle cx="24" cy="12" r="1.45" fill="#9288ff"/>
+  </pattern>
+  <radialGradient id="edge"><stop offset=".55" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="fade"><ellipse cx="200" cy="159" rx="201" ry="159" fill="url(#edge)"/></mask>
+  <path id="face" d="M85 91 186 40Q200 33 214 40L315 91Q329 98 315 105L214 156Q200 163 186 156L85 105Q71 98 85 91Z"/>
+  <path id="side" d="M78 98V120Q78 124 85 128L186 179Q200 186 214 179L315 128Q322 124 322 120V98L200 153Z"/>
+  <g id="dots" fill="#ecfffd"><circle cx="97" cy="122" r="2.8"/><circle cx="108" cy="127.5" r="2.8"/><circle cx="119" cy="133" r="2.8"/></g>
+</defs>
+<path fill="url(#grid)" mask="url(#fade)" d="M0 0h400v320H0z"/>
+<g stroke="#8575fb" stroke-width="1.5" stroke-linejoin="round">
+  <path d="m92 174-44 22v34l-24 12m290-106 49-25V78l24-12M119 88 63 60v-23M270 224l54 27v35" stroke-dasharray="4 4"/>
+  <g fill="#9983ff"><circle cx="24" cy="242" r="4"/><circle cx="387" cy="66" r="4"/><circle cx="63" cy="37" r="4"/><circle cx="324" cy="286" r="4"/></g>
+</g>
+<use href="#face" y="137" fill="#634ff2" opacity=".13"/>
+<g transform="translate(0 106)">
+  <use href="#side" fill="url(#front)"/><use href="#face" fill="url(#top)" stroke="#d2caff" stroke-width="2"/><use href="#dots"/>
+</g>
+<g transform="translate(0 53)">
+  <use href="#side" fill="url(#glass)" stroke="#6af9e7"/><use href="#face" fill="url(#glass)" fill-opacity=".72" stroke="#98fff2" stroke-width="2"/><use href="#dots"/>
+</g>
+<use href="#side" fill="url(#front)"/><use href="#face" fill="url(#top)" stroke="#dbd6ff" stroke-width="2"/><use href="#dots"/>
+<use href="#face" transform="translate(32 15.7) scale(.84)" stroke="#fff" opacity=".45"/>
+<g stroke="white" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="m165 87 35-17 35 17-35 17z" fill="#fff" fill-opacity=".25"/>
+  <path d="m165 100 35 17 35-17m-70 13 35 17 35-17"/>
+</g>
+<path d="M329 32v26m-13-13h26M55 133v18m-9-9h18" stroke="#39d2bd" stroke-width="3" stroke-linecap="round"/>
+</svg>

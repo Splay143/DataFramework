@@ -1,5 +1,5 @@
 {
-  "name": "PlayerDataFramework",
+  "name": "DataFramework",
   "tree": {
     "$className": "DataModel",
     "ReplicatedFirst": {

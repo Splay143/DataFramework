@@ -1,0 +1,44 @@
+name: Luau checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selene:
+    name: Selene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install Selene 0.31.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o selene.zip https://github.com/Kampfkarren/selene/releases/download/0.31.0/selene-0.31.0-linux.zip
+          echo "dac452422747999ec4919bbb8bb52992b66aae533b60022bf005669de8616671  selene.zip" | sha256sum --check
+          unzip -q selene.zip selene
+          chmod +x selene
+      - name: Lint Luau
+        run: '"$RUNNER_TEMP/selene" src'
+
+  stylua:
+    name: StyLua
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install StyLua 2.5.2
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -o stylua.zip https://github.com/JohnnyMorganz/StyLua/releases/download/v2.5.2/stylua-linux-x86_64.zip
+          echo "bcb0d855e91f102f28a370e850f8566b3b44b79e6274d806ea5246837c0fd5ab  stylua.zip" | sha256sum --check
+          unzip -q stylua.zip stylua
+          chmod +x stylua
+      - name: Check formatting
+        run: '"$RUNNER_TEMP/stylua" --check src'

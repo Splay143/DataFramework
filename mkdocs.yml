@@ -1,0 +1,73 @@
+site_name: DataFramework
+site_description: A Luau framework for persistent data in Roblox. Use one API to save player progress, update shared records across servers and control what each client sees.
+site_url: https://splay143.github.io/DataFramework/
+repo_url: https://github.com/Splay143/PlayerDataFramework
+repo_name: GitHub
+copyright: © 2026 Splay143 · MIT License
+site_dir: build/site
+theme:
+  name: material
+  language: en
+  logo: assets/mark.svg
+  favicon: assets/mark.svg
+  font: false
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Use dark theme
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Use light theme
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+extra_css:
+  - assets/style.css
+extra:
+  generator: false
+nav:
+  - Overview: index.md
+  - Get started:
+    - Installation: installation.md
+    - First player profile: player-profiles.md
+    - First global record: global-records.md
+    - Upgrade from V2: upgrade.md
+  - Guides:
+    - Sessions and saves: sessions.md
+    - Schemas and migrations: schemas.md
+    - Offline edits: offline-edits.md
+    - Replication and requests: replication.md
+  - API reference:
+    - DataService: data-service.md
+    - Handlers and adapters: handlers.md
+    - Client API: client.md
+  - Operations:
+    - Security: security.md
+    - Logging: logging.md
+    - Error codes: errors.md
+    - Testing: testing.md
+    - Release notes: releases.md
